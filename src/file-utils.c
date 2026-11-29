@@ -678,6 +678,28 @@ get_file_extension (const char *filename)
 }
 
 
+int
+get_rename_region_end (const char *filename)
+{
+	const char *ext;
+
+	if (filename == NULL)
+		return -1;
+
+	ext = get_file_extension (filename);
+
+	/* a name whose only dot is the leading one (".bashrc") has no
+	 * extension: the whole name gets pre-selected */
+	if ((ext == NULL) || (ext == filename))
+		return -1;
+
+	/* the region ends before the extension (".tar" of a double
+	 * extension included), so renaming replaces only the part of
+	 * the name that names the file, not its type */
+	return g_utf8_strlen (filename, ext - filename);
+}
+
+
 gboolean
 file_extension_is (const char *filename,
 		   const char *ext)

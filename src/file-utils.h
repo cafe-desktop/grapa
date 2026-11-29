@@ -69,6 +69,7 @@ char *              remove_ending_separator      (const char  *path);
 char *              build_uri                    (const char  *base, ...);
 char *              remove_extension_from_path   (const char  *path);
 const char *        get_file_extension           (const char  *filename);
+int                 get_rename_region_end        (const char  *filename);
 gboolean            file_extension_is            (const char  *filename,
 						  const char  *ext);
 gboolean            is_mime_type                 (const char  *type,

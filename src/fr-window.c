@@ -7891,6 +7891,7 @@ fr_window_rename_selection (FrWindow *window,
 	char     *original_path = NULL;
 	char     *utf8_old_name;
 	char     *utf8_new_name;
+	int       selected_region_end;
 
 	if (from_sidebar) {
 		path_to_rename = fr_window_get_selected_folder_in_tree_view (window);
@@ -7933,6 +7934,15 @@ fr_window_rename_selection (FrWindow *window,
 
  retry__rename_selection:
 	utf8_old_name = g_locale_to_utf8 (old_name, -1 ,0 ,0 ,0);
+
+	/* directories keep the whole name selected; for the rest the
+	 * region ends before the extension, so renaming replaces only
+	 * the part of the name that names the file */
+	if (renaming_dir)
+		selected_region_end = -1;
+	else
+		selected_region_end = get_rename_region_end (utf8_old_name);
+
 	utf8_new_name = _ctk_request_dialog_run (CTK_WINDOW (window),
 						 (CTK_DIALOG_DESTROY_WITH_PARENT
 						  | CTK_DIALOG_MODAL),
@@ -7940,7 +7950,7 @@ fr_window_rename_selection (FrWindow *window,
 						 (renaming_dir ? _("_New folder name:") : _("_New file name:")),
 						 utf8_old_name,
 						 1024,
-						 -1,
+						 selected_region_end,
 						 _("_Cancel"),
 						 _("_Rename"));
 	g_free (utf8_old_name);
