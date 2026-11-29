@@ -44,6 +44,7 @@ gchar*      _ctk_request_dialog_run         (CtkWindow        *parent,
 					     const char       *message,
 					     const char       *default_value,
 					     int               max_length,
+					     int               selected_region_end,
 					     const char       *no_button_text,
 					     const char       *yes_button_text);
 

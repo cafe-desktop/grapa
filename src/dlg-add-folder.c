@@ -908,6 +908,7 @@ save_options_cb (CtkWidget  *w G_GNUC_UNUSED,
 				_("_Options Name:"),
 				(data->last_options != NULL) ? data->last_options : "",
 				1024,
+				-1,
 				_("_Cancel"),
 				_("_Save"));
 	if (opt_filename == NULL)

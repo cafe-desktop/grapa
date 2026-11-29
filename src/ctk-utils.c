@@ -179,6 +179,7 @@ _ctk_request_dialog_run (CtkWindow        *parent,
 			 const char       *message,
 			 const char       *default_value,
 			 int               max_length,
+			 int               selected_region_end,
 			 const gchar      *no_button_text,
 			 const gchar      *yes_button_text)
 {
@@ -249,6 +250,11 @@ _ctk_request_dialog_run (CtkWindow        *parent,
 	/* Run dialog */
 
 	ctk_widget_grab_focus (entry);
+	/* the default text region is selected explicitly, so the
+	 * selection does not depend on the "ctk-entry-select-on-focus"
+	 * setting; selected_region_end is a character offset of the
+	 * default text, -1 selects all of it */
+	ctk_editable_select_region (CTK_EDITABLE (entry), 0, selected_region_end);
 
 	if (ctk_dialog_run (CTK_DIALOG (dialog)) == CTK_RESPONSE_YES)
 		result = g_strdup (ctk_entry_get_text (CTK_ENTRY (entry)));
