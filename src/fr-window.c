@@ -2101,6 +2101,7 @@ fr_window_update_sensitivity (FrWindow *window)
 	gboolean sel_not_null;
 	gboolean one_file_selected;
 	gboolean dir_selected;
+	gboolean tree_folder_selected;
 	int      n_selected;
 
 	if (window->priv->batch_mode)
@@ -2115,6 +2116,7 @@ fr_window_update_sensitivity (FrWindow *window)
 	sel_not_null      = n_selected > 0;
 	one_file_selected = n_selected == 1;
 	dir_selected      = selection_has_a_dir (window);
+	tree_folder_selected = ctk_tree_selection_count_selected_rows (ctk_tree_view_get_selection (CTK_TREE_VIEW (window->priv->tree_view))) > 0;
 
 	set_sensitive (window, "AddFiles", ! no_archive && ! ro && ! running && ! compr_file);
 	set_sensitive (window, "AddFiles_Toolbar", ! no_archive && ! ro && ! running && ! compr_file);
@@ -2140,6 +2142,7 @@ fr_window_update_sensitivity (FrWindow *window)
 	set_sensitive (window, "Close", !running || window->priv->stoppable);
 	set_sensitive (window, "Reload", ! (no_archive || running));
 	set_sensitive (window, "Rename", ! no_archive && ! ro && ! running && ! compr_file && one_file_selected);
+	set_sensitive (window, "RenameFolderFromSidebar", ! no_archive && ! ro && ! running && ! compr_file && (window->priv->list_mode != FR_WINDOW_LIST_MODE_FLAT) && tree_folder_selected);
 	set_sensitive (window, "SaveAs", ! no_archive && ! compr_file && ! running);
 	set_sensitive (window, "SelectAll", ! no_archive);
 	set_sensitive (window, "Stop", running && window->priv->stoppable);
@@ -4664,14 +4667,16 @@ tree_view_key_press_cb (CtkWidget   *widget,
 #if CTK_CHECK_VERSION (3, 27, 0)
 	FrWindow *window = data;
 	/* Plain F2 while the interactive search popup of this tree view
-	 * is shown: close the popup and start renaming the selection, like
-	 * the Rename actions (F2) do while the popup is not shown.  While
-	 * the popup is open ctk delivers the key presses straight to this
-	 * tree view, skipping the toplevel key_press_cb, the accelerators
-	 * and the toplevel bindings, so this handler is the first one that
-	 * sees the key press.  Without the popup open the guard fails and
-	 * the Rename actions handle the key press afterwards, through the
-	 * accelerators. */
+	 * is shown: close the popup and activate the Rename action of this
+	 * view ("Rename" for the file list, "RenameFolderFromSidebar" for
+	 * the folder tree), so the rename starts only when that action is
+	 * sensitive, the same way the accelerators do while the popup is
+	 * not shown.  While the popup is open ctk delivers the key presses
+	 * straight to this tree view, skipping the toplevel key_press_cb,
+	 * the accelerators and the toplevel bindings, so this handler is
+	 * the first one that sees the key press.  Without the popup open
+	 * the guard fails and the Rename actions handle the key press
+	 * afterwards, through the accelerators. */
 	if (event->keyval == CDK_KEY_F2 &&
 	    (event->state & ctk_accelerator_get_default_mod_mask ()) == 0)
 	{
@@ -4680,9 +4685,14 @@ tree_view_key_press_cb (CtkWidget   *widget,
 		if (CTK_IS_WINDOW (toplevel) &&
 		    ctk_window_get_interactive_search_open (CTK_WINDOW (toplevel)))
 		{
+			CtkAction *action;
+
+			action = ctk_action_group_get_action (window->priv->actions,
+							      widget == window->priv->list_view ? "Rename" : "RenameFolderFromSidebar");
+
 			ctk_tree_view_stop_interactive_search (CTK_TREE_VIEW (widget));
-			fr_window_rename_selection (window,
-						    widget != window->priv->list_view);
+			ctk_action_activate (action);
+
 			retval = TRUE;
 		}
 	}
@@ -4801,6 +4811,8 @@ dir_tree_selection_changed_cb (CtkTreeSelection *selection,
 		fr_window_go_to_location (window, path, FALSE);
 		g_free (path);
 	}
+
+	fr_window_update_sensitivity (window);
 
 	return FALSE;
 }
