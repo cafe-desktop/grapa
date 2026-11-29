@@ -4655,6 +4655,43 @@ fr_window_deactivate_filter (FrWindow *window)
 
 
 static gboolean
+tree_view_key_press_cb (CtkWidget   *widget,
+			CdkEventKey *event,
+			gpointer     data)
+{
+	gboolean retval = FALSE;
+
+#if CTK_CHECK_VERSION (3, 27, 0)
+	FrWindow *window = data;
+	/* Plain F2 while the interactive search popup of this tree view
+	 * is shown: close the popup and start renaming the selection, like
+	 * the Rename actions (F2) do while the popup is not shown.  While
+	 * the popup is open ctk delivers the key presses straight to this
+	 * tree view, skipping the toplevel key_press_cb, the accelerators
+	 * and the toplevel bindings, so this handler is the first one that
+	 * sees the key press.  Without the popup open the guard fails and
+	 * the Rename actions handle the key press afterwards, through the
+	 * accelerators. */
+	if (event->keyval == CDK_KEY_F2 &&
+	    (event->state & ctk_accelerator_get_default_mod_mask ()) == 0)
+	{
+		CtkWidget *toplevel = ctk_widget_get_toplevel (widget);
+
+		if (CTK_IS_WINDOW (toplevel) &&
+		    ctk_window_get_interactive_search_open (CTK_WINDOW (toplevel)))
+		{
+			ctk_tree_view_stop_interactive_search (CTK_TREE_VIEW (widget));
+			fr_window_rename_selection (window,
+						    widget != window->priv->list_view);
+			retval = TRUE;
+		}
+	}
+#endif
+
+	return retval;
+}
+
+static gboolean
 key_press_cb (CtkWidget   *widget G_GNUC_UNUSED,
 	      CdkEventKey *event,
 	      gpointer     data)
@@ -5806,6 +5843,10 @@ fr_window_construct (FrWindow *window)
 			  "leave_notify_event",
 			  G_CALLBACK (file_leave_notify_callback),
 			  window);
+	g_signal_connect (G_OBJECT (window->priv->list_view),
+			  "key_press_event",
+			  G_CALLBACK (tree_view_key_press_cb),
+			  window);
 
 	g_signal_connect (G_OBJECT (window->priv->list_store),
 			  "sort_column_changed",
@@ -5894,6 +5935,10 @@ fr_window_construct (FrWindow *window)
 	g_signal_connect (G_OBJECT (window->priv->tree_view),
 			  "drag_data_get",
 			  G_CALLBACK (fr_window_folder_tree_drag_data_get),
+			  window);
+	g_signal_connect (G_OBJECT (window->priv->tree_view),
+			  "key_press_event",
+			  G_CALLBACK (tree_view_key_press_cb),
 			  window);
 	ctk_drag_source_set (window->priv->tree_view,
 			     CDK_BUTTON1_MASK,
