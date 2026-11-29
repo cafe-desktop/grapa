@@ -5913,6 +5913,11 @@ fr_window_construct (FrWindow *window)
 	ctk_tree_view_set_headers_visible (CTK_TREE_VIEW (window->priv->tree_view), FALSE);
 	add_dir_tree_columns (window, CTK_TREE_VIEW (window->priv->tree_view));
 
+	ctk_tree_view_set_enable_search (CTK_TREE_VIEW (window->priv->tree_view),
+					 TRUE);
+	ctk_tree_view_set_search_column (CTK_TREE_VIEW (window->priv->tree_view),
+					 TREE_COLUMN_NAME);
+
 	g_signal_connect (G_OBJECT (window->priv->tree_view),
 			  "button_press_event",
 			  G_CALLBACK (dir_tree_button_press_cb),
