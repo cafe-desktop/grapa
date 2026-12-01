@@ -3045,6 +3045,11 @@ handle_errors (FrWindow    *window,
 	       FrProcError *error)
 {
 	if (error->type == FR_PROC_ERROR_ASK_PASSWORD) {
+		/* the password stored in the window, if any, has been rejected
+		 * by the command: clear it so that the next attempt doesn't reuse
+		 * it and the password dialog is not prefilled with the wrong
+		 * value. */
+		fr_window_set_password (window, NULL);
 		close_progress_dialog (window, TRUE);
 		dlg_ask_password (window);
 		return FALSE;
@@ -8763,6 +8768,14 @@ fr_window_open_files (FrWindow *window,
 					    FR_BATCH_ACTION_OPEN_FILES,
 					    odata,
 					    (GFreeFunc) open_files_data_free);
+
+	/* ask the password before running a command that is doomed to fail,
+	 * as it is done in the extraction operations. */
+
+	if (archive_is_encrypted (window, odata->file_list) && (window->priv->password == NULL)) {
+		dlg_ask_password (window);
+		return;
+	}
 
 	g_signal_connect (G_OBJECT (window->archive),
 			  "done",

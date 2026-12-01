@@ -550,6 +550,23 @@ fr_command_7z_handle_error (FrCommand   *comm,
 
 		GList *scan;
 
+		for (scan = g_list_last (comm->process->err.raw); scan; scan = scan->prev) {
+			char *line = scan->data;
+
+			/* 7-Zip writes the "Enter password" prompt to stdout, but the
+			 * per-file errors to stderr: "Data Error in encrypted file.
+			 * Wrong password?" (when extracting 7z archives) or "Wrong
+			 * password" (when extracting zip archives), so both outputs
+			 * must be checked to detect a wrong password. */
+
+			if ((strstr (line, "Wrong password") != NULL)
+			    || (strstr (line, "Enter password") != NULL))
+			{
+				error->type = FR_PROC_ERROR_ASK_PASSWORD;
+				return;
+			}
+		}
+
 		for (scan = g_list_last (comm->process->out.raw); scan; scan = scan->prev) {
 			char *line = scan->data;
 
@@ -557,7 +574,7 @@ fr_command_7z_handle_error (FrCommand   *comm,
 			    || (strstr (line, "Enter password") != NULL))
 			{
 				error->type = FR_PROC_ERROR_ASK_PASSWORD;
-				break;
+				return;
 			}
 		}
 	}
