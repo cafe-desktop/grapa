@@ -7540,6 +7540,23 @@ fr_window_view_last_output (FrWindow   *window,
 
 	ctk_dialog_set_default_response (CTK_DIALOG (dialog), CTK_RESPONSE_CLOSE);
 	ctk_window_set_resizable (CTK_WINDOW (dialog), TRUE);
+
+	/* the output can be long, so ask the window manager to treat the
+	 * dialog as a normal window: it then gets the maximize button in
+	 * the title bar (resizing is already possible). The dialog is
+	 * transient for the main window and kept out of the taskbar: if
+	 * it was minimized there would be no way to bring it back, so
+	 * explicitly allow all the window functions except minimize (the
+	 * hint must be set before the window is mapped). */
+
+	ctk_window_set_type_hint (CTK_WINDOW (dialog), CDK_WINDOW_TYPE_HINT_NORMAL);
+	ctk_window_set_skip_taskbar_hint (CTK_WINDOW (dialog), TRUE);
+
+	ctk_widget_realize (dialog);
+	cdk_window_set_functions (ctk_widget_get_window (dialog),
+				  CDK_FUNC_RESIZE | CDK_FUNC_MOVE
+				  | CDK_FUNC_MAXIMIZE | CDK_FUNC_CLOSE);
+
 	ctk_widget_set_size_request (dialog, 500, 300);
 
 	/* Add text */
