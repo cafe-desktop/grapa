@@ -44,6 +44,7 @@ struct _FrCommandUnarchiver
 	GString      *stream;
 	int           n_line;
 	FrProcError   error;
+	gboolean      password_error;
 };
 
 struct _FrCommandUnarchiverClass

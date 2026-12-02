@@ -37,6 +37,9 @@
 
 #define LSAR_SUPPORTED_FORMAT 2
 #define LSAR_DATE_FORMAT "%Y-%m-%d %H:%M:%S %z"
+/* XADError code used by lsar/unar to report a missing or wrong password
+ * (defined as XADPasswordError in XADMaster's XADException.h). */
+#define XAD_PASSWORD_ERROR 15
 
 static void fr_command_unarchiver_class_init  (FrCommandUnarchiverClass *class);
 static void fr_command_unarchiver_init        (FrCommand         *afile);
@@ -78,6 +81,8 @@ list_command_completed (gpointer data)
 	GError              *error = NULL;
 	gboolean             failed = FALSE;
 
+	unar_comm->password_error = FALSE;
+
 	parser = json_parser_new ();
 
 	json_data = g_string_free (unar_comm->stream, FALSE);
@@ -87,7 +92,27 @@ list_command_completed (gpointer data)
 
 		root = json_node_get_object (json_parser_get_root (parser));
 
-		if (json_object_get_int_member (root, "lsarFormatVersion") == LSAR_SUPPORTED_FORMAT) {
+		/* when the archive needs a password to list its contents
+		 * (encrypted headers/names) and the given password is wrong,
+		 * lsar exits with status 1 printing a valid JSON that contains
+		 * the XADError code in the "lsarError" member instead of the
+		 * usual error messages: XAD_PASSWORD_ERROR is the only code that
+		 * must lead to asking the password again; any other code is a
+		 * different error (empty or corrupted archive, unsupported
+		 * feature, ...) and must keep FR_PROC_ERROR_COMMAND_ERROR, so
+		 * that the error dialog is shown instead of the password dialog. */
+
+		if (json_object_has_member (root, "lsarError"))
+			unar_comm->password_error = (json_object_get_int_member (root, "lsarError") == XAD_PASSWORD_ERROR);
+
+		/* parse the file list only when the JSON is a real listing:
+		 * error JSONs may lack some members. */
+
+		if (! unar_comm->password_error
+		    && json_object_has_member (root, "lsarFormatVersion")
+		    && json_object_has_member (root, "lsarContents")
+		    && json_object_has_member (root, "lsarProperties")
+		    && (json_object_get_int_member (root, "lsarFormatVersion") == LSAR_SUPPORTED_FORMAT)) {
 			JsonArray *content;
 			guint      i;
 
@@ -257,7 +282,7 @@ password_required (GList *raw)
 		char *line = scan->data;
 
 		if ((strstr (line, "This archive requires a password to unpack.") != NULL)  ||
-		    (strstr (line, "Failed! (Missing or wrong password)") != NULL))
+		    (strstr (line, "Missing or wrong password") != NULL))
 			return TRUE;
 	}
 
@@ -279,8 +304,17 @@ fr_command_unarchiver_handle_error (FrCommand   *comm,
 	if (error->type == FR_PROC_ERROR_NONE)
 		return;
 
-	if ((error->type == FR_PROC_ERROR_COMMAND_ERROR) &&
-	    (password_required (comm->process->err.raw) || password_required (comm->process->out.raw)))
+	/* ask the password again only when the output reports a password
+	 * problem: a missing password ("This archive requires a password to
+	 * unpack."), a wrong one ("Missing or wrong password"), or the
+	 * XADPasswordError code in the lsarError JSON member; every other
+	 * error keeps FR_PROC_ERROR_COMMAND_ERROR so that the error dialog
+	 * is shown. */
+
+	if ((error->type == FR_PROC_ERROR_COMMAND_ERROR)
+	    && (password_required (comm->process->err.raw)
+		|| password_required (comm->process->out.raw)
+		|| FR_COMMAND_UNARCHIVER (comm)->password_error))
 		error->type = FR_PROC_ERROR_ASK_PASSWORD;
 }
 
