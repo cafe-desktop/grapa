@@ -1,0 +1,12 @@
+fr-window: allow to maximize but not minimize the Last Output dialog
+
+The dialog is a CtkDialog and the window manager does not offer the
+maximize function for it: it can only be resized from the corners.
+Ask the window manager to treat it as a normal window, so that it
+gets the maximize button in the title bar. It stays transient for
+the main window, out of the taskbar.
+
+Since the dialog has no taskbar entry, minimizing it would leave no
+way to bring it back: allow all the window functions except the
+minimize one, so the window manager neither shows the minimize
+button nor honors the minimize shortcut for this dialog.

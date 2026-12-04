@@ -1,0 +1,7 @@
+fr-window: allow to minimize/maximize the Last Output dialog
+
+The dialog is a CtkDialog and the window manager does not show the
+minimize/maximize buttons for it: it can only be resized from the
+corners. Ask the window manager to treat it as a normal window, so
+that it gets those buttons in the title bar. It stays transient for
+the main window, out of the taskbar.

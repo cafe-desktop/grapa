@@ -1,0 +1,96 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="https://github.com/cafe-desktop/grapa/raw/master/data/icons/16x16/apps/grapa.png" />
+  <title>grapa Code Analyzer results</title>
+</head>
+<body>
+<h1>
+  <a href="https://github.com/cafe-desktop">cafe-desktop</a>/<a href="https://github.com/cafe-desktop/grapa">grapa</a> Static analyzer results
+</h1>
+  <a href="https://github.com/cafe-desktop/grapa" title="Github"><i class="fa fa-github fa-2x"></i>GitHub</a>
+  <a href="https://github.com/cafe-desktop/grapa/actions/workflows/main.yml" title="Gihub Actions"><img src="https://github.com/cafe-desktop/grapa/actions/workflows/main.yml/badge.svg" alt="Build Status" /></a>
+<hr/>
+Commit: <a href="https://github.com/cafe-desktop/grapa/commit/c9d11e9080cee3758b4adb51d606d634be83320c">c9d11e9080cee3758b4adb51d606d634be83320c</a><br/>
+Compare: <a href="https://github.com/cafe-desktop/grapa/compare/"></a><br/>
+Branch: <a href="https://github.com/cafe-desktop/grapa/tree/master">master</a><br/>
+Time: 2026-12-04 09:30:18+00:00<br/>
+Messages:<br/>
+<pre>
+fr-window: allow to maximize but not minimize the Last Output dialog
+
+The dialog is a CtkDialog and the window manager does not offer the
+maximize function for it: it can only be resized from the corners.
+Ask the window manager to treat it as a normal window, so that it
+gets the maximize button in the title bar. It stays transient for
+the main window, out of the taskbar.
+
+Since the dialog has no taskbar entry, minimizing it would leave no
+way to bring it back: allow all the window functions except the
+minimize one, so the window manager neither shows the minimize
+button nor honors the minimize shortcut for this dialog.
+</pre>
+<a href="https://cafe-desktop.github.io/grapa/output_c9d11e9080cee3758b4adb51d606d634be83320c">Logs</a><br/>
+<br/>
+Warnings: 264<br/>
+<hr/>
+<ul>
+<li><a href="2026-12-04-093018-5306-cppcheck@c9d11e9080ce_master">2026-12-04-093018-5306-cppcheck@c9d11e9080ce_master</a></li>
+<li><a href="2026-12-04-092911-49733-1@c9d11e9080ce_master">2026-12-04-092911-49733-1@c9d11e9080ce_master</a></li>
+<li><a href=2026-12-02-230230-8449-cppcheck@c9d11e9080ce_devel title="fr-window: allow to maximize but not minimize the Last Output dialog
+
+The dialog is a CtkDialog and the window manager does not offer the
+maximize function for it: it can only be resized from the corners.
+Ask the window manager to treat it as a normal window, so that it
+gets the maximize button in the title bar. It stays transient for
+the main window, out of the taskbar.
+
+Since the dialog has no taskbar entry, minimizing it would leave no
+way to bring it back: allow all the window functions except the
+minimize one, so the window manager neither shows the minimize
+button nor honors the minimize shortcut for this dialog.">2026-12-02-230230-8449-cppcheck@c9d11e9080ce_devel</a> <a href="2026-12-02-230230-8449-cppcheck@c9d11e9080ce_devel/output_c9d11e9080cee3758b4adb51d606d634be83320c">logs</a> 264</li>
+<li><a href=2026-12-02-230114-49734-1@c9d11e9080ce_devel title="fr-window: allow to maximize but not minimize the Last Output dialog
+
+The dialog is a CtkDialog and the window manager does not offer the
+maximize function for it: it can only be resized from the corners.
+Ask the window manager to treat it as a normal window, so that it
+gets the maximize button in the title bar. It stays transient for
+the main window, out of the taskbar.
+
+Since the dialog has no taskbar entry, minimizing it would leave no
+way to bring it back: allow all the window functions except the
+minimize one, so the window manager neither shows the minimize
+button nor honors the minimize shortcut for this dialog.">2026-12-02-230114-49734-1@c9d11e9080ce_devel</a> <a href="2026-12-02-230114-49734-1@c9d11e9080ce_devel/output_c9d11e9080cee3758b4adb51d606d634be83320c">logs</a> 264</li>
+<li><a href=2026-12-02-224658-3664-cppcheck@b77dbecaf5a9_devel title="fr-window: allow to minimize/maximize the Last Output dialog
+
+The dialog is a CtkDialog and the window manager does not show the
+minimize/maximize buttons for it: it can only be resized from the
+corners. Ask the window manager to treat it as a normal window, so
+that it gets those buttons in the title bar. It stays transient for
+the main window, out of the taskbar.">2026-12-02-224658-3664-cppcheck@b77dbecaf5a9_devel</a> <a href="2026-12-02-224658-3664-cppcheck@b77dbecaf5a9_devel/output_b77dbecaf5a955a6364e894394ad740ca7edab03">logs</a> 264</li>
+<li><a href=2026-12-02-224550-49733-1@b77dbecaf5a9_devel title="fr-window: allow to minimize/maximize the Last Output dialog
+
+The dialog is a CtkDialog and the window manager does not show the
+minimize/maximize buttons for it: it can only be resized from the
+corners. Ask the window manager to treat it as a normal window, so
+that it gets those buttons in the title bar. It stays transient for
+the main window, out of the taskbar.">2026-12-02-224550-49733-1@b77dbecaf5a9_devel</a> <a href="2026-12-02-224550-49733-1@b77dbecaf5a9_devel/output_b77dbecaf5a955a6364e894394ad740ca7edab03">logs</a> 264</li>
+<li><a href=2026-12-02-093942-0376-cppcheck@dfd19766288a_devel title="unarchiver: ask the password again after a wrong password attempt">2026-12-02-093942-0376-cppcheck@dfd19766288a_devel</a> <a href="2026-12-02-093942-0376-cppcheck@dfd19766288a_devel/output_dfd19766288aff26b0f3848cd3b9516ea3b09373">logs</a> 264</li>
+<li><a href=2026-12-02-093802-49733-1@dfd19766288a_devel title="unarchiver: ask the password again after a wrong password attempt">2026-12-02-093802-49733-1@dfd19766288a_devel</a> <a href="2026-12-02-093802-49733-1@dfd19766288a_devel/output_dfd19766288aff26b0f3848cd3b9516ea3b09373">logs</a> 264</li>
+<li><a href=2026-12-02-092439-9050-cppcheck@6fe65cdc41c4_devel title="unarchiver: ask the password again after a wrong password attempt">2026-12-02-092439-9050-cppcheck@6fe65cdc41c4_devel</a> <a href="2026-12-02-092439-9050-cppcheck@6fe65cdc41c4_devel/output_6fe65cdc41c451d86060a41cece7dcca0d6d1482">logs</a> 264</li>
+<li><a href=2026-12-02-092335-49733-1@6fe65cdc41c4_devel title="unarchiver: ask the password again after a wrong password attempt">2026-12-02-092335-49733-1@6fe65cdc41c4_devel</a> <a href="2026-12-02-092335-49733-1@6fe65cdc41c4_devel/output_6fe65cdc41c451d86060a41cece7dcca0d6d1482">logs</a> 264</li>
+<li><a href=2026-12-01-222439-7097-cppcheck@05407b08a532_devel title="unarchiver: ask the password again after a wrong password attempt">2026-12-01-222439-7097-cppcheck@05407b08a532_devel</a> <a href="2026-12-01-222439-7097-cppcheck@05407b08a532_devel/output_05407b08a5320a286709fbe216cb77d42df35f13">logs</a> 264</li>
+<li><a href=2026-12-01-222332-49734-1@05407b08a532_devel title="unarchiver: ask the password again after a wrong password attempt">2026-12-01-222332-49734-1@05407b08a532_devel</a> <a href="2026-12-01-222332-49734-1@05407b08a532_devel/output_05407b08a5320a286709fbe216cb77d42df35f13">logs</a> 264</li>
+<li><a href=2026-12-01-102021-9494-cppcheck@152ae5da6848_devel title="7z: ask the password again after a wrong password attempt">2026-12-01-102021-9494-cppcheck@152ae5da6848_devel</a> <a href="2026-12-01-102021-9494-cppcheck@152ae5da6848_devel/output_152ae5da6848a45830101eeb73b278f3bad1c3c4">logs</a> 264</li>
+<li><a href=2026-12-01-101825-49734-1@152ae5da6848_devel title="7z: ask the password again after a wrong password attempt">2026-12-01-101825-49734-1@152ae5da6848_devel</a> <a href="2026-12-01-101825-49734-1@152ae5da6848_devel/output_152ae5da6848a45830101eeb73b278f3bad1c3c4">logs</a> 264</li>
+<li><a href=2026-12-01-095122-6986-cppcheck@0382ddc6488b_devel title="7z: ask the password again after a wrong password attempt">2026-12-01-095122-6986-cppcheck@0382ddc6488b_devel</a> <a href="2026-12-01-095122-6986-cppcheck@0382ddc6488b_devel/output_0382ddc6488bedd77f26a0d5383df125296013f5">logs</a> 264</li>
+<li><a href=2026-12-01-094924-49733-1@0382ddc6488b_devel title="7z: ask the password again after a wrong password attempt">2026-12-01-094924-49733-1@0382ddc6488b_devel</a> <a href="2026-12-01-094924-49733-1@0382ddc6488b_devel/output_0382ddc6488bedd77f26a0d5383df125296013f5">logs</a> 264</li>
+<li><a href=2026-11-29-221809-9049-cppcheck@b11df063a7df_master title="fr-window: pre-select the name without the extension when renaming a file">2026-11-29-221809-9049-cppcheck@b11df063a7df_master</a> <a href="2026-11-29-221809-9049-cppcheck@b11df063a7df_master/output_b11df063a7df5267f4d84ebc6507fcc2b4e52d63">logs</a> 264</li>
+<li><a href=2026-11-29-221644-49707-1@b11df063a7df_master title="fr-window: pre-select the name without the extension when renaming a file">2026-11-29-221644-49707-1@b11df063a7df_master</a> <a href="2026-11-29-221644-49707-1@b11df063a7df_master/output_b11df063a7df5267f4d84ebc6507fcc2b4e52d63">logs</a> 264</li>
+<li><a href=2026-11-29-212215-2624-cppcheck@b11df063a7df_devel title="fr-window: pre-select the name without the extension when renaming a file">2026-11-29-212215-2624-cppcheck@b11df063a7df_devel</a> <a href="2026-11-29-212215-2624-cppcheck@b11df063a7df_devel/output_b11df063a7df5267f4d84ebc6507fcc2b4e52d63">logs</a> 264</li>
+<li><a href=2026-11-29-212047-49707-1@b11df063a7df_devel title="fr-window: pre-select the name without the extension when renaming a file">2026-11-29-212047-49707-1@b11df063a7df_devel</a> <a href="2026-11-29-212047-49707-1@b11df063a7df_devel/output_b11df063a7df5267f4d84ebc6507fcc2b4e52d63">logs</a> 264</li>
+</ul>
+111M
+</body>
+</html>
